@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+.ps-section {
+  background: #080808;
+  color: #fff;
+  padding: 80px 0 100px;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.ps-section::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,229,204,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ps-header {
+  padding: 0 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 56px;
+}
+
+.ps-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #9a9999;
+  margin-bottom: 12px;
+}
+
+.ps-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 10vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin: 0;
+}
+
+.ps-heading span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.905);
+}
+
+.ps-count {
+  font-size: 13px;
+  color: #908f8f;
+  letter-spacing: 0.1em;
+  padding-bottom: 8px;
+}
+
+.ps-track-wrap {
+  padding: 0 60px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.ps-track-wrap::-webkit-scrollbar { display: none; }
+.ps-track-wrap.dragging { cursor: grabbing; }
+
+.ps-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+
+.ps-card {
+  width: 380px;
+  height: 480px;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.ps-card:hover {
+  transform: translateY(-8px);
+}
+
+.ps-card:hover .ps-card-overlay {
+  opacity: 1;
+}
+
+.ps-card:hover .ps-card-arrow {
+  transform: translate(4px, -4px);
+  opacity: 1;
+}
+
+.ps-card:hover .ps-card-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ps-card-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.ps-card-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px;
+}
+
+.ps-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ps-card-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+}
+
+.ps-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ps-card-cat {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.3);
+}
+
+.ps-card-year {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+}
+
+.ps-card-bottom {
+  position: relative;
+}
+
+.ps-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.ps-card-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.ps-card-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ps-card-tag {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.ps-card-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+
+.ps-card-arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.ps-nav {
+  padding: 40px 60px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ps-nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #333;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  padding: 0;
+}
+
+.ps-nav-dot.active {
+  background: #fff;
+  width: 24px;
+  border-radius: 4px;
+}
+
+.ps-nav-line {
+  flex: 1;
+  height: 1px;
+  background: #1a1a1a;
+  margin-left: 16px;
+}
